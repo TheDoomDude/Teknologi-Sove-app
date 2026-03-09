@@ -1,0 +1,184 @@
+<!DOCTYPE htsl>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SleepLock</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+<div class="app-container">
+    <section id="home" class="view active">
+        <div class="top-bar">
+            <h1>SleepLock</h1>
+            <p>Better sleep, better you</p>
+        </div>
+
+        <div class="card">
+            <div class="streak-box">
+                <div>
+                    <span class="label">Current Streak</span>
+                    <div class="big-number">3 <small>days</small></div>
+                </div>
+                <div class="icon-circle orange">🔥</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <span class="card-title">Tonight's Schedule</span>
+            <div class="schedule-grid">
+                <div>
+                    <span class="label">🌙 Sleep Time</span>
+                    <div class="time-val" id="display-sleep">10:30</div>
+                </div>
+                <div class="text-right">
+                    <span class="label">☀️ Wake Time</span>
+                    <div class="time-val" id="display-wake">07:00</div>
+                </div>
+            </div>
+            <div class="timer-display" id="timer">Starts in: --:--:--</div>
+        </div>
+
+        <div class="card stats-row">
+            <div><div class="stat-val purple">6</div><span class="label">On Time</span></div>
+            <div><div class="stat-val green">7.9h</div><span class="label">Avg Sleep</span></div>
+            <div><div class="stat-val orange">12</div><span class="label">Blocked</span></div>
+        </div>
+    </section>
+
+    <section id="blocker" class="view">
+        <h1>App Blocker</h1>
+        <div class="card flex-row">
+            <div>
+                <span class="card-title">🛡️ Enable Blocker</span>
+                <p class="label">Block apps during sleep</p>
+            </div>
+            <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+        </div>
+
+        <div class="card">
+            <span class="card-title">🕒 Sleep Schedule</span>
+            <div class="input-row">
+                <label>Sleep Time</label>
+                <input type="time" id="set-sleep" value="22:30" onchange="updateAppSettings()">
+            </div>
+            <div class="input-row">
+                <label>Wake Time</label>
+                <input type="time" id="set-wake" value="07:00" onchange="updateAppSettings()">
+            </div>
+        </div>
+    </section>
+
+<section id="alarm" class="view">
+    <div class="top-bar">
+        <h1>Smart Alarm</h1>
+        <p>Wake up with a challenge</p>
+    </div>
+
+    <div class="card flex-row">
+        <div>
+            <span class="card-title">⏰ Enable Alarm</span>
+            <p class="label">Requires challenge to dismiss</p>
+        </div>
+        <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+    </div>
+
+    <div class="card">
+        <span class="label">Alarm Time</span>
+        <div class="time-val">07:00</div>
+    </div>
+
+<h3 style="margin: 20px 0 10px 5px; font-size: 16px;">Wake-Up Challenge</h3>
+
+<div class="challenge-list">
+    <div class="card flex-row challenge-item" id="math-challenge" onclick="selectChallenge('math')">
+        <div style="display: flex; align-items: center; gap: 15px;">
+            <div class="icon-circle-small">🔢</div>
+            <div>
+                <strong style="font-size: 14px;">Math Problem</strong>
+                <p class="label">Solve equations</p>
+            </div>
+        </div>
+        <div class="status-icon"></div>
+    </div>
+
+    <div class="card flex-row challenge-item" id="photo-challenge" onclick="selectChallenge('photo')">
+        <div style="display: flex; align-items: center; gap: 15px;">
+            <div class="icon-circle-small">📸</div>
+            <div>
+                <strong style="font-size: 14px;">Photo Challenge</strong>
+                <p class="label">Take a photo of an object</p>
+            </div>
+        </div>
+        <div class="status-icon"></div>
+    </div>
+</div>
+
+<div id="camera-container" style="display:none; margin-top: 10px; border-radius: 15px; overflow: hidden; position: relative;">
+    <video id="video" width="100%" autoplay playsinline style="background: #000;"></video>
+    <button onclick="takePhoto()" style="position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); padding: 10px 20px; border-radius: 20px; border: none; background: var(--orange); color: white; font-weight: bold;">Capture</button>
+</div>
+
+</section>
+
+    <nav class="nav-bar">
+        <button class="nav-item active" onclick="showView('home', this)">🏠<span>Home</span></button>
+        <button class="nav-item" onclick="showView('blocker', this)">🛡️<span>Blocker</span></button>
+        <button class="nav-item">⏰<span>Alarm</span></button>
+        <button class="nav-item">📊<span>Stats</span></button>
+    </nav>
+
+    <section id="stats" class="view">
+        <div class="top-bar">
+            <h1>Your Progress</h1>
+            <p>Track your sleep journey</p>
+        </div>
+
+        <div class="card">
+            <span class="card-title">📅 last week</span>
+            <div class="chart-container">
+                <div class="bar-wrapper"><div class="bar" style="height: 75%;"><span>7.5h</span></div><label>Mon</label></div>
+                <div class="bar-wrapper"><div class="bar" style="height: 85%;"><span>8.5h</span></div><label>Tue</label></div>
+                <div class="bar-wrapper"><div class="bar" style="height: 75%;"><span>7.5h</span></div><label>Wed</label></div>
+                <div class="bar-wrapper"><div class="bar" style="height: 70%;"><span>7h</span></div><label>Thu</label></div>
+                <div class="bar-wrapper"><div class="bar" style="height: 85%;"><span>8.5h</span></div><label>Fri</label></div>
+                <div class="bar-wrapper"><div class="bar" style="height: 77%;"><span>7.7h</span></div><label>Sat</label></div>
+                <div class="bar-wrapper"><div class="bar" style="height: 90%;"><span>9h</span></div><label>Sun</label></div>
+            </div>
+
+            <div class="stats-grid-small">
+                <div class="stat-box-dark">
+                    <div class="stat-val purple">7.9h</div>
+                    <span class="label">Average</span>
+                </div>
+                <div class="stat-box-dark">
+                    <div class="stat-val green">6/7</div>
+                    <span class="label">On Time</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <span class="card-title">🏅 Achievements</span>
+            <div class="achievement-item">
+                <div class="icon-circle-small">🔥</div>
+                <div class="achieve-text">
+                    <strong>14 Day Streak</strong>
+                    <p class="label">Keep it going!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <nav class="nav-bar">
+        <button class="nav-item active" onclick="showView('home', this)">🏠<span>Home</span></button>
+        <button class="nav-item" onclick="showView('blocker', this)">🛡️<span>Blocker</span></button>
+        <button class="nav-item" onclick="showView('alarm', this)">⏰<span>Alarm</span></button>
+        <button class="nav-item" onclick="showView('stats', this)">📊<span>Stats</span></button>
+    </nav>
+</div>
+
+<script src="index.js"></script>
+</body>
+</html>
