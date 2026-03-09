@@ -133,17 +133,33 @@ function runTimer() {
     timerElement.innerText = `Starts in: ${hours}:${mins}:${secs}`;
 }
 
+let alarmHasTriggered = false; // Sikrer at den kun popper op én gang
+
 function triggerAlarm() {
-    // Dette kører når timeren rammer nul
+    if (alarmHasTriggered) return; // Stop hvis den allerede er vist
+    
+    const lockScreen = document.getElementById('lock-screen');
     const timerDisplay = document.getElementById('timer');
-    timerDisplay.style.color = "red";
-    timerDisplay.innerText = "ALARM ACTIVE!";
     
-    // Spil en lyd (hvis du har en fil, ellers bruger vi en browser beep)
-    console.log("ALARM KØRER - Apps er nu låst!");
+    // Vis pop-op
+    lockScreen.style.display = "flex";
     
-    // Du kan tilføje en vibrations-effekt her:
-    if ("vibrate" in navigator) {
-        navigator.vibrate([500, 200, 500]);
+    // Gør timeren rød på forsiden
+    if (timerDisplay) {
+        timerDisplay.style.background = "rgba(239, 68, 68, 0.2)";
+        timerDisplay.style.color = "#ef4444";
+        timerDisplay.innerText = "ALARM ACTIVE!";
     }
+
+    // Vibration og lydlogik
+    if ("vibrate" in navigator) {
+        navigator.vibrate([500, 200, 500, 200, 500]);
+    }
+    
+    console.log("ALARM TRICKET: Enheden er nu i Sleep Mode.");
+    alarmHasTriggered = true;
+}
+
+function closeLockScreen() {
+    document.getElementById('lock-screen').style.display = "none";
 }

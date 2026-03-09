@@ -30,7 +30,7 @@
             <div class="schedule-grid">
                 <div>
                     <span class="label">🌙 Sleep Time</span>
-                    <div class="time-val" id="display-sleep">10:30</div>
+                    <div class="time-val" id="display-sleep">21:30</div>
                 </div>
                 <div class="text-right">
                     <span class="label">☀️ Wake Time</span>
@@ -61,7 +61,7 @@
             <span class="card-title">🕒 Sleep Schedule</span>
             <div class="input-row">
                 <label>Sleep Time</label>
-                <input type="time" id="set-sleep" value="22:30" onchange="updateAppSettings()">
+                <input type="time" id="set-sleep" value="21:30" onchange="updateAppSettings()">
             </div>
             <div class="input-row">
                 <label>Wake Time</label>
@@ -177,6 +177,13 @@
         <button class="nav-item" onclick="showView('alarm', this)">⏰<span>Alarm</span></button>
         <button class="nav-item" onclick="showView('stats', this)">📊<span>Stats</span></button>
     </nav>
+</div>
+
+<div id="lock-screen" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.95); z-index:9999; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:20px; box-sizing:border-box;">
+    <div style="font-size: 60px; margin-bottom: 20px;">🛡️</div>
+    <h1 style="color: white; margin-bottom: 10px;">Apps are now locked!</h1>
+    <p style="color: var(--muted); margin-bottom: 30px;">Your bedtime has now begun.</p>
+    <button onclick="closeLockScreen()" style="background:var(--purple); color:white; border:none; padding:15px 40px; border-radius:30px; font-weight:bold; cursor:pointer;">Jeg forstår</button>
 </div>
 
 <script src="index.js"></script>
